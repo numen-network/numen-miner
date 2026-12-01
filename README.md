@@ -4,34 +4,22 @@ Miner for [Numen](https://github.com/numen-network/numen)'s PoScan proof of work
 
 ## Quick start
 
-Start a node with your reward address. `--miner` tells the node where rewards go and opens the mining RPC.
+Download and extract the archive for your system from [Releases](https://github.com/numen-network/numen-miner/releases). Pool mining needs no node.
 
-```bash
-./numen --chain mainnet-raw.json --miner <YOUR_ADDRESS>
-```
+Each archive carries a start script per pool, `.bat` on Windows and `.sh` on Linux.
 
-Download the archive for your system from [Releases](https://github.com/numen-network/numen-miner/releases) and point the miner at the node.
+| Pool                                                        | Windows           | Linux            |
+| ----------------------------------------------------------- | ----------------- | ---------------- |
+| [rplant](https://pool.rplant.xyz)                           | `rplant.bat`      | `rplant.sh`      |
+| [ninjaraider](https://ninjaraider.com/numen-pplns/guide)    | `ninjaraider.bat` | `ninjaraider.sh` |
+| [DiffPool](https://diffpool.xyz/numen/mine)                 | `diffpool.bat`    | `diffpool.sh`    |
+| [Nitopool](https://pool.nitopool.online/pools/numenpplnsbf) | `nitopool.bat`    | `nitopool.sh`    |
 
-```bash
-./numen-miner --url ws://127.0.0.1:9944
-```
+On Windows, open your pool's `.bat` file in Notepad and set `WALLET` to your address. Change `WORKER` to name the rig if you want, save, and double-click the file to mine.
 
-For rigs on other machines, add `--rpc-external --rpc-cors all` and open port 9944 to your rigs only.
-
-```bash
-./numen --chain mainnet-raw.json --miner <YOUR_ADDRESS> --rpc-external --rpc-cors all
-```
-
-On Linux
-
-```bash
-./numen-miner --url ws://<NODE_IP>:9944
-```
-
-On Windows (PowerShell)
-
-```bash
-./numen-miner.exe --url ws://<NODE_IP>:9944
+```bat
+set "WALLET=<YOUR_ADDRESS>"
+set "WORKER=rig1"
 ```
 
 Windows Defender may flag `numen-miner.exe` as a trojan. Exclude the miner's folder from an administrator PowerShell.
@@ -40,11 +28,16 @@ Windows Defender may flag `numen-miner.exe` as a trojan. Exclude the miner's fol
 Add-MpPreference -ExclusionPath <MINER_FOLDER>
 ```
 
-The miner uses every GPU it finds. Add `--cpu` to put the CPU to work as well, and `--no-gpu` to leave the GPUs out. Rewards always go to the node's `--miner` address.
+On Linux, edit your pool's `.sh` file to set `WALLET` and run it.
 
-### Pools
+```bash
+WALLET="<YOUR_ADDRESS>"
+WORKER="rig1"
+```
 
-To mine at a pool instead, pick one and follow its setup. No node needed.
+### Command line
+
+#### Pool
 
 - [rplant](https://pool.rplant.xyz)
   ```
@@ -63,7 +56,41 @@ To mine at a pool instead, pick one and follow its setup. No node needed.
   ./numen-miner -o stratum+ssl://stratum.nitopool.online:3027 -u <YOUR_ADDRESS>.<RIG_NAME>
   ```
 
-The release archives carry each of these as a script named after its pool, `.bat` on Windows and `.sh` on Linux. Set `WALLET` in yours and run it.
+#### Solo
+
+Start a node with your reward address. `--miner` tells the node where rewards go and opens the mining RPC.
+
+```bash
+./numen --chain mainnet-raw.json --miner <YOUR_ADDRESS>
+```
+
+Run `solo.bat` on Windows or `./solo.sh` on Linux, or point the miner at the node from the command line.
+
+```bash
+./numen-miner --url ws://127.0.0.1:9944
+```
+
+For rigs on other machines, add `--rpc-external --rpc-cors all` and open port 9944 to your rigs only.
+
+```bash
+./numen --chain mainnet-raw.json --miner <YOUR_ADDRESS> --rpc-external --rpc-cors all
+```
+
+Set `NODE` to `ws://<NODE_IP>:9944` in `solo.bat` or `solo.sh`, or pass `--url` directly.
+
+On Linux
+
+```bash
+./numen-miner --url ws://<NODE_IP>:9944
+```
+
+On Windows (PowerShell)
+
+```bash
+./numen-miner.exe --url ws://<NODE_IP>:9944
+```
+
+Rewards always go to the node's `--miner` address.
 
 ## GPU support
 
